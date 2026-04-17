@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OTP Verification</title>
+</head>
+<body>
+
+<h2>OTP Verification</h2>
+
+<button id="otpBtn" onclick="requestOTP()">Send OTP</button>
+<p id="timer"></p>
+
+<script>
+let countdown;
+
+function requestOTP() {
+    fetch("/request_otp")
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "sent") {
+            startTimer(data.remaining);
+        } else {
+            startTimer(data.remaining);
+        }
+    });
+}
+
+function startTimer(seconds) {
+    const btn = document.getElementById("otpBtn");
+    const timerText = document.getElementById("timer");
+
+    btn.disabled = true;
+
+    countdown = setInterval(() => {
+        timerText.innerText = "Wait " + seconds + " seconds to resend OTP";
+        seconds--;
+
+        if (seconds < 0) {
+            clearInterval(countdown);
+            btn.disabled = false;
+            timerText.innerText = "You can resend OTP now";
+        }
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
